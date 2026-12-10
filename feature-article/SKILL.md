@@ -3,7 +3,7 @@ name: feature-article
 description: "Writes and fact-checks long-form journalism at magazine standard, in any language: reported features, profiles, investigations, explainers, essays, criticism, interviews and personal-history pieces built on a reporting file, a graded fact ledger and verbatim quotes. Not for fiction or screenplays, news briefs under about 800 words, press releases, marketing or SEO copy, school essays, academic papers, or scripts for video or audio. Use it whenever the output is a non-fiction article meant to be read, even if the user says only 'article', 'bài báo', 'piece', 'write about X' or 'turn my interviews into a story' without naming a genre; also for an existing article or draft: fact-check it against notes or a transcript, critique, edit, or cut it by a set share, even for 'cut this draft by a third'. Trigger phrases: 'feature article', 'long-form piece', 'magazine piece', 'profile of X', 'reported piece', 'investigative article', 'New Yorker style', 'personal history from my notes', 'cut a draft'."
 license: Complete terms in LICENSE.txt
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   requirements: "Python 3.9+ standard library for the scripts; any coding agent that can search the web, read a page, write files and run a shell command"
 ---
 
@@ -56,8 +56,6 @@ python3 <skill>/scripts/lint_article.py article.md --facts research/facts.md --q
 python3 <skill>/scripts/lint_article.py article.md --facts research/facts.md --quotes research/quotes.md --details research/details.md --clean article.clean.md --packet check/   # after the rewrite: the copy without tags and the checking packet
 ```
 
-`--style` applies one house sheet, the reference magazine's, only when the brief asks for it (`style: new-yorker` in the frontmatter); it is never the default.
-
 The lint is the only gate inside the session. After it ends, the caller reads the clean copy against the files in `check/`, writes `audit/FINDINGS.md` if something is wrong, and starts the short fix step at the end of the workflow. Two optional audits for the caller, the checker and the editor, are described in `references/audits.md`; they never run inside a session.
 
 ## Resources
@@ -86,7 +84,7 @@ One word per thing. **Subject**: what the piece is about, a person, event, quest
 
 ## Rules the lint cannot check
 
-- **The standard, not the house**: what is taken from the reference magazine is its standard of proof, structure and revision. Its own habits (a spelling sheet, a headline length, department names) are opt-in (`references/style.md`) and never the default; write in the publication's own style.
+- **The standard, not the house**: what is taken from the reference magazine is its standard of proof, structure and revision. Its own habits (spelling, headline length, department names) are not in this skill; write in the publication's own style.
 - **The pitch comes before the plan**: the headline names the subject, is short by the publication's measure (the reference magazine's median is 6 words) and keeps only promises the piece keeps; the dek is one sentence naming subject and angle; the lead is a moment already in the file; the ending is known before the first sentence (McPhee 2013).
 - **Structure comes from the material** (McPhee 2011, 2013): cards sorted until an order appears, an anchored card beside a free one, chronology where it exists and themes where it does not, white space saying what the writer should not. Anecdote and reflection alternate; a piece with only one of them fails (Glass).
 - **A scene is written only from a record** (Canby 2002; the Malcolm case): the session was never there. What no note, transcript or document holds is not written; another reporter's scene is named as theirs, and a scene built on a record names the record once in its section.

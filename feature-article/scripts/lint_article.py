@@ -2,14 +2,13 @@
 """Lint a feature article (format: references/format.md). Local, deterministic, free.
 
 usage: lint_article.py ARTICLE.md [--plan] [--facts research/facts.md] [--quotes research/quotes.md]
-                                  [--details research/details.md] [--style] [--json OUT] [--clean OUT.md]
+                                  [--details research/details.md] [--json OUT] [--clean OUT.md]
                                   [--max-sentence N] [--strict]
 
 --plan     check only the plan (frontmatter, section metadata, declared turns, reveals) before any prose exists
 --facts    check that every [Fxxx] cited exists in the ledger and that each figure is in the rows its paragraph cites
 --quotes   check that every quotation of four words or more is verbatim in the quotes file and cited by its id
 --details  check that every [Dnn] cited exists in the details file
---style    apply the reference magazine's English house sheet (opt-in: only this flag or `style: new-yorker` in the frontmatter; never the default)
 --clean    also write the copy without tags or metadata, sections separated by a line with one asterisk
 
 Rules the parser applies: a tag anywhere on a paragraph covers every sentence on that paragraph; sentences are not
@@ -38,22 +37,6 @@ SEQUENCES = ("chronological", "frame", "thematic", "converging", "escalation", "
 ENDINGS = ("last word", "callback", "look back", "open")
 META_KEYS = ("part", "function", "reveal", "withhold", "turn", "scene", "reflection", "quotes", "facts", "details")
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
-STYLE = [
-    (r"\bpercent\b", "percent: the house writes per cent"),
-    (r"\bemails?\b", "email: the house writes e-mail"),
-    (r"\bOK\b", "OK: the house writes O.K."),
-    (r"\btowards\b", "towards: the house writes toward"),
-    (r"\bamongst\b", "amongst: the house writes among"),
-    (r"\bthe (?:1[89]|20)\d0s\b", "the 1950s: the house writes the nineteen-fifties"),
-    (r"\bWorld War (?:I|II|1|2)\b", "World War II: the house writes the Second World War"),
-    (r"\b(?:" + MONTHS + r") \d{1,2},", "May 30,: the house writes May 30th"),
-    (r"\bdifferent than\b", "different than: write different from"),
-    (r"\b(?:teenagers?|teenage)\b", "teenager: the house writes teen-ager"),
-    (r"\b(?:focused|focusing|focuses)\b", "focused: the house writes focussed"),
-    (r"\belite\b", "elite: the house writes élite"),
-    (r"\bcooperat", "cooperate: the house writes coöperate"),
-    (r"\s[,.;:!?](?!\d)", "space before punctuation"),
-]
 LANG = {
     "en": dict(max_words=60, median=(12, 30), p90=50, min_quote=4, marks=".!?", i=r"\bI\b",
                honesty=["we don't know", "no one knows", "nobody knows", "not known", "unknown", "disputed", "disagree", "still argue", "probably", "likely", "may have", "might have", "by his own account", "by her own account", "by one account", "the story goes", "legend", "cannot confirm", "unclear", "it is not clear", "it's not clear", "appears to", "according to"],
@@ -305,7 +288,6 @@ def main():
     ap.add_argument("--facts")
     ap.add_argument("--quotes")
     ap.add_argument("--details")
-    ap.add_argument("--style", action="store_true")
     ap.add_argument("--json")
     ap.add_argument("--clean")
     ap.add_argument("--packet", nargs="?", const="check", help="write check/claims.md and check/quotes.md from the tags (default folder: check)")
@@ -320,7 +302,6 @@ def main():
     target = float(meta.get("target_words") or 0)
     names = {n.strip().lower() for n in meta.get("names", "").split(",") if n.strip()}
     reporting, narrator = (meta.get("reporting") or "").lower(), (meta.get("narrator") or "").lower()
-    style_on = a.style or (meta.get("style") or "").lower() == "new-yorker"
 
     ledger = {r["id"]: r for r in parse_table(a.facts) if re.fullmatch(r"F\d+", r.get("id", ""))} if a.facts else {}
     qrows = {r["id"]: r for r in parse_table(a.quotes) if re.fullmatch(r"Q\d+", r.get("id", ""))} if a.quotes else {}
@@ -380,13 +361,13 @@ def main():
     if headline:
         nw = len(headline.split())
         if not hw[0] <= nw <= hw[1]:
-            say("WARN" if meta.get("headline_words") else "INFO", f"headline is {nw} words; {'the brief sets' if meta.get('headline_words') else 'the reference magazine measures'} {hw[0]} to {hw[1]}" + ("" if meta.get("headline_words") else " (median 6). Set `headline_words:` in the frontmatter to enforce your publication's"))
+            say("WARN" if meta.get("headline_words") else "INFO", f"headline is {nw} words; " + (f"the brief sets {hw[0]} to {hw[1]}" if meta.get("headline_words") else "set `headline_words:` in the frontmatter to enforce your publication's range"))
         if names and not any(n in headline.lower() for n in names):
             say("INFO", "headline names no one from `names:`; fine when the angle carries it, weak when it does not")
         if len(re.findall(r"\d[\d,\.]*", headline)) > 2:
             say("WARN", "headline carries more than 2 numbers")
     if dek and not dw[0] <= len(dek.split()) <= dw[1]:
-        say("WARN" if meta.get("dek_words") else "INFO", f"dek is {len(dek.split())} words; {'the brief sets' if meta.get('dek_words') else 'the reference magazine measures'} {dw[0]} to {dw[1]}" + ("" if meta.get("dek_words") else " (median 20). Set `dek_words:` to enforce your publication's"))
+        say("WARN" if meta.get("dek_words") else "INFO", f"dek is {len(dek.split())} words; " + (f"the brief sets {dw[0]} to {dw[1]}" if meta.get("dek_words") else "set `dek_words:` in the frontmatter to enforce your publication's range"))
     declared = re.findall(r"P\d+", meta.get("turns", ""))
     turn_secs = [s["id"] for s in sections if yes(s, "turn")]
     plan["turn_sections"] = turn_secs
@@ -636,14 +617,6 @@ def main():
         say("PASS" if len(shared) >= 2 else "WARN", ("the ending calls back the lead (" + ", ".join(shared[:4]) + ")") if len(shared) >= 2 else "ending: callback but the last section shares no content word with the lead")
     elif ending == "last word":
         say("PASS" if sections[-1]["paras"] and spans(sections[-1]["paras"][-1]) else "WARN", "the ending gives a source the last word" if sections[-1]["paras"] and spans(sections[-1]["paras"][-1]) else "ending: last word but the last paragraph has no quotation")
-    if style_on and lang == "en":
-        hits = {label: len(re.findall(pat, body + " " + headline + " " + dek)) for pat, label in STYLE}
-        hits = {k: v for k, v in hits.items() if v}
-        T["style"] = hits
-        for label, n in hits.items():
-            say("WARN", f"style: {label} ({n})")
-        if not hits:
-            say("PASS", "style sheet: clean")
     if a.packet and not a.plan:
         pd = Path(a.packet); pd.mkdir(parents=True, exist_ok=True)
         qlines = ["# Quotations, in order of appearance (written by the lint; for the checker)", "", "| id | section | speaker | date | words | locator | status | edits |", "|---|---|---|---|---|---|---|---|"]

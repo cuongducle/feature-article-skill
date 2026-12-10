@@ -4,7 +4,7 @@ Read at Step 4 for the sentence and at Step 5 for the rewrite. The rules come fr
 
 ## What travels and what is one magazine's habit
 
-The standard taken from the reference magazine is its standard of proof, structure and revision. What travels is in the sections below on the sentence, the boxes, the All, greening and reading aloud. Its own habits do not travel and are never the default: the spelling sheet at the end of this file (per cent, O.K., the nineteen-fifties) is one house's, applied only when the brief asks for that house. Write plain current prose in the publication's own style; imitating a house produces costume, not quality.
+The standard taken from the reference magazine is its standard of proof, structure and revision. What travels is in the sections below on the sentence, the boxes, the All, greening and reading aloud. Its spelling habits (per cent, O.K., the nineteen-fifties) are one house's and are not part of this skill. Write in the publication's own style sheet, or plain current prose by one dictionary where there is none; imitating a house produces costume, not quality.
 
 ## The sentence
 
@@ -46,21 +46,7 @@ Read the clean copy as someone who was not there, the way McPhee's editor read h
 - Indirection; "the" before introduction; a pronoun with two possible owners; "the other five" against "five other".
 - Restrictive "that", nonrestrictive "which"; "different from", not "different than".
 - Names, titles, dates, ages (give the birth year), units, every figure with its unit; the spelling in `research/people.md`.
-- The publication's own style sheet. Only when the target is that magazine, its sheet, as measured on its pages and described by its copy editor (Norris 2015); the lint checks the mechanical ones when the frontmatter says `style: new-yorker` or `--style` is given:
-
-| Write | Not | Measured |
-|---|---|---|
-| per cent | percent | 53 to 1 |
-| O.K. | OK | 13 to 0 |
-| e-mail | email | 9 to 0 |
-| toward, among, till | towards, amongst, 'til | 27 to 0 |
-| the nineteen-fifties | the 1950s | 27 to 3 |
-| the Second World War | World War II | 4 to 0 |
-| May 30th | May 30 | 13 to 0 |
-| teen-ager, focussed, élite | teenager, focused, elite | 14 to 0, 17 to 0, 9 to 0 |
-| coöperate, reëlect | cooperate | the diaeresis, the magazine's own |
-
-The serial comma stays. Most other houses spell these the other way: the sheet is the publication's, never the writer's preference and never a mark of quality.
+- The publication's own style sheet, applied as it is written: one convention per item, held for the whole piece. With no sheet, plain current prose by one dictionary. Neither is a mark of quality; consistency is.
 
 ## Read aloud
 

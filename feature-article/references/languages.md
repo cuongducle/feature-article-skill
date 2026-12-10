@@ -4,7 +4,7 @@ The numbers are starting points, scaled from the English measurements and from c
 
 | Language | Sentence median | Ceiling | Quotation marks | Attribution | Watch for |
 |---|---|---|---|---|---|
-| English | 15 to 25 words; one in ten over 45 | 60 words | “ ”, ‘ ’ inside | said; told me for the writer's own interviews | the publication's sheet (the reference magazine's is an opt-in in `style.md`); "the" before introduction |
+| English | 15 to 25 words; one in ten over 45 | 60 words | “ ”, ‘ ’ inside | said; told me for the writer's own interviews | the publication's own sheet; "the" before introduction |
 | German | 12 to 22 words | 55 words | „ “, ‚ ‘ inside | sagte, schrieb; erzählte mir | one subordinate clause a sentence, split the second; formal address; corrections on request and suspects unnamed in most outlets (Press Codex) |
 | Vietnamese | 15 to 25 tokens | 65 tokens | “ ”, ‘ ’ inside | nói, cho biết, kể; kể với [tên báo] for the writer's own interviews | Sino-Vietnamese abstractions in a row; initials for suspects in most outlets; the Press Law and the 2016 code of ethics of the journalist |
 | Japanese | 25 to 45 characters; one in ten over 80 | 110 characters | 「 」, 『 』 inside | と話した, と語った; 〜と語る for the writer's own interviews | indirect quotation (〜と説明した) is the norm and is not checked as a quote; suspects are named, juveniles are not |

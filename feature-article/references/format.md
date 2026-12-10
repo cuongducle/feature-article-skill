@@ -146,7 +146,7 @@ By ten in the morning the line had doubled, and a clerk in a straw hat stood at 
 ...
 ```
 
-Optional frontmatter: `rubric:` (the publication's section, where it has one), `style:` (a house sheet the lint knows, e.g. `new-yorker`, only for a piece aimed at that house), `headline_words: 3-12` and `dek_words: 10-30` (the publication's measures; the lint enforces them when set and otherwise only reports the reference magazine's).
+Optional frontmatter: `rubric:` (the publication's section, where it has one), `headline_words: 3-12` and `dek_words: 10-30` (the publication's measures; the lint enforces them when set and otherwise only reports the length).
 
 Parser rules: section headers `## Pnn | title | target-words`; metadata lines are `lowercase_key: value` between the header and the first prose line; prose is one paragraph a line and runs until the next header; a tag anywhere on a paragraph covers the paragraph; `turn: yes` in the metadata is what the lint counts, never a word in the prose; a quotation is text inside “ ” or " " („ “ in German, 「 」 in Japanese).
 

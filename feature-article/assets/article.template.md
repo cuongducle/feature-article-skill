@@ -9,7 +9,6 @@ target_words: 6000
 reporting: notes | documents | web
 narrator: absent | witness | participant
 tense: past | present
-style: (optional: a house sheet the lint knows, such as new-yorker; set it only when the target is that house)
 headline_words: (optional: the publication's headline range, e.g. 10-20; the lint enforces it when set)
 dek_words: (optional: the publication's dek range, e.g. 20-40)
 names: (the people and places that recur, comma separated; they need no tag in the prose)
