@@ -428,7 +428,7 @@ def main():
             per.append(bm); continue
         if not s["paras"]:
             say("WARN", f"{s['id']} has no prose")
-        sents, n_quotes, fp_hits, untag, own_hits, own_untagged = [], 0, [], [], [], []
+        sents, n_quotes, fp_hits, untag, own_hits, own_untagged, run1 = [], 0, [], [], [], [], 0
         for p in s["paras"]:
             bp = bare(p)
             fids = re.findall(r"F\d+", p)
@@ -451,6 +451,9 @@ def main():
             if else_where:
                 add = sorted({fid for _, fids in else_where for fid in fids})
                 say("INFO", f"{s['id']} figures in the ledger but in rows this paragraph does not cite ({', '.join(r for r, _ in else_where)}): add {', '.join(add) or 'the rows that hold them'} in one edit, or leave them")
+            run1 = run1 + 1 if len(split_sentences(bp, lang)) == 1 else 0
+            if run1 == 3:
+                say("WARN", f"{s['id']} three one-sentence paragraphs in a row; no more than two, or the chronology turns into a list")
             n_fig = len(FIG.findall(bp))
             if n_fig > 8:
                 say("WARN", f"{s['id']} paragraph carries {n_fig} figures; at most 8, round the rest or move them to check/claims.md")

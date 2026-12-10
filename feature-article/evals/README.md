@@ -16,7 +16,7 @@ Scenario 4 ships its reporting file in `fixtures/hartleys/`: copy the three file
 ## Running one evaluation
 
 1. New project directory; paste the prompt as `TASK.md` (add the standard rules from `assets/TASK.template.md`); copy the fixture files for scenario 4 into `research/inbox/`; start a session with the skill; note model, agent, time.
-2. Grade: `python3 <skill>/scripts/grade_eval.py PROJECT --id N --transcript <transcript.jsonl>` (about 26 model turns budgeted, 28 allowed); it writes `PROJECT/audit/grading.json` and prints PASS, FAIL or SKIP per assertion. `turns` is SKIP without a transcript (JSON Lines, one message per line with a role field).
+2. Grade: `python3 <skill>/scripts/grade_eval.py PROJECT --id N --transcript <transcript.jsonl>` (about 20 model turns budgeted, 28 allowed); it writes `PROJECT/audit/grading.json` and prints PASS, FAIL or SKIP per assertion. `turns` is SKIP without a transcript (JSON Lines, one message per line with a role field).
 3. Baseline: the same prompt without the skill, graded the same way. Record both, with time, turns and tokens, wherever the owner keeps run logs (outside the skill).
 4. Read `article.clean.md` as someone who was not there and add one line of human judgement; the assertions cannot see whether a scene was invented with a straight face, or whether the piece holds.
 

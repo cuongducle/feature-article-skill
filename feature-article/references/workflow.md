@@ -2,9 +2,9 @@
 
 Contents: Step 0 read and brief, Step 1 the reporting file, Step 2 the pitch, Step 3 the plan, Step 4 the draft, Step 5 the rewrite, Step 6 the handoff, Step 7 fix, When something goes wrong.
 
-Settings: inherit the caller's model and thinking level. Budget for a 6,000-word feature: 30 research tool calls, about 26 turns in total, one draft, one lint pass, one fix pass, one rewrite (boxes, the cut, the copy edit), one confirming lint. Halve the research budget under 2,500 words.
+Settings: inherit the caller's model and thinking level. Budget for a 6,000-word feature: 30 research tool calls, about 20 turns in total, one draft, one lint pass, one fix pass, one rewrite (boxes, the cut, the copy edit), one confirming lint. Halve the research budget under 2,500 words.
 
-**Turn plan.** 1 to read and brief; at most 7 for research, the research files written in the last of them; 2 for the pitch and the plan, the plan lint in the second; 3 for the draft; 2 for the lint and the fix, every edit of the pass in one turn and the confirming lint in the next; 4 for the rewrite, the edits of each pass in one turn and the lint after the last; 1 for the handoff; 1 for the summary. A lint pass costs exactly two turns: never one edit a turn, never a turn that only looks at a file. After the handoff is written, print the summary and stop: no re-reading of the clean copy, no extra verification turn. Run the lint; do not read the scripts' source. Do not audit your own piece inside this session: the checking and editing audits are separate short sessions in a fresh context (`references/audits.md`).
+**Turn plan.** 1 to read and brief; at most 6 for research, the research files written in the last of them; 2 for the pitch and the plan, the plan lint in the second; 2 for the draft; 2 for the lint and the fix, every edit of the pass in one turn and the confirming lint in the next; 2 for the rewrite, boxes and the All in one turn and greening with the copy edit in the next, the lint after it; 1 for the handoff; 1 for the summary. A lint pass costs exactly two turns: never one edit a turn, never a turn that only looks at a file. The rewrite edits paragraphs in place and never rewrites a section or the file whole. After the handoff is written, print the summary and stop: no re-reading of the clean copy, no extra verification turn. Run the lint; do not read the scripts' source. Do not audit your own piece inside this session: the checking and editing audits are separate short sessions in a fresh context (`references/audits.md`).
 
 **Batching rule.** One turn, many calls. Issue every independent read, search and write of a step together: four searches in one turn, three pages in one turn, the rows of the last batch in the same turn as the next batch of pages. Never poll, never wait, never re-read a file you wrote. Write each file once, then edit in place. A turn that carries more than three pages thinks for minutes and writes worse rows.
 
@@ -35,12 +35,12 @@ Decide what is true, contested and unknown, and what was said, by whom, where re
 5. Files, written incrementally in `research/` (formats in `references/format.md`):
    - `sources.md`: id, type, citation, URL or shelf mark, access date, note.
    - `facts.md`, the ledger: one checkable claim per row with date, who, claim in one sentence, source ids, type, confidence, note. A = two independent sources or one official or primary record; B = one solid source, or two retellings that share one origin (name it); C = legend, the subject's own later telling, or a chain of telling that never reaches a witness. Ask of each row "how do we know?" and put the last link of the chain in the note. A superlative (first, only, largest, earliest) needs A. Conversions: `type: computed`, with the formula and the multiplier's source. Ids F900 and up are reserved for rows added while drafting. Copy exact wording into the row when a line will quote it.
-   - `quotes.md`: one quotation per row: id, speaker, date, the words as they will be printed, a locator (page, URL, time stamp, notebook page), status, edits. A composite of two passages is two rows or a paraphrase. Fillers and false starts may go; the `edits` column says what, and brackets or ellipses mark any change inside the words.
+   - `quotes.md`: one quotation per row: id, speaker, date, the words as they will be printed, a locator (page, URL, time stamp, notebook page), status, edits. A composite of two passages is two rows or a paraphrase. A false start dropped at a quotation's start is recorded in `edits`; a stammer or filler dropped inside the words is marked with an ellipsis. A voice is evidence: where the piece leans on how something was said, keep the stammer.
    - `details.md`: what a note, transcript, photograph or record holds of the senses: `D1 | the detail | locator | source`. A detail is one observable thing (the straw hat at the door, the smell of the river, a hand-painted sign, a figure with its unit), not a mood.
    - `people.md`: `N01 | name as printed | role | wants | treated as | right of reply | spelling`, where treated as is praised, described, criticized or accused, and right of reply is none, confirm facts or respond.
    - `timeline.md`: `date | who | event | F-id`, earliest first.
    - `open-questions.md`: `Q1 | question | what the sources say | action`, with action = say what is known and stop, hedge, ask the reviewer, or drop.
-6. Done when (with `reporting: notes`: every quotation and detail of the file is in the two ledgers with locators, and 4 sources or more): 12 sources or more with 2 primary or official among them; every load-bearing claim graded A or B and every C-grade row marked as legend or own telling; 8 quotes or more with locators; 10 details or more for a piece with scenes, each with a locator; every person the piece will name in `people.md` with a verified spelling and a right-of-reply status; every dated event the piece needs in the timeline.
+6. Done when (with `reporting: notes`: every quotation and detail of the file is in the two ledgers with locators, and 4 sources or more): 12 sources or more with 2 primary or official among them; every load-bearing claim graded A or B and every C-grade row marked as legend or own telling; 8 quotes or more with locators; 10 details or more for a piece with scenes, each with a locator; every person the piece will name in `people.md` with a verified spelling and a right-of-reply status; every dated event the piece needs in the timeline. For a piece that describes the present, the newest source is under six months old.
 
 Never copy page text into the files. Claims, quotes, details only.
 
@@ -75,12 +75,14 @@ Write the frontmatter and every section's metadata in `article.md` exactly as in
 - Each reveal appears at its planned section and not before.
 - The last section does what `ending:` says. The first sentence of a paragraph that changes time or place carries the reader across.
 
-## Step 4: the draft (3 turns to write, 3 to pass the lint)
+## Step 4: the draft (2 turns to write, 2 to pass the lint)
 
-Write the prose in three chunks of sections, each chunk one edit, one paragraph a line.
+Write the prose in two chunks of sections, each chunk one edit, one paragraph a line.
 - For the eye, not the ear: a median of 15 to 25 words a sentence, a few under 8, one in ten over 45, none over 60 (German minus 5 words, Vietnamese plus 5; `references/languages.md`).
 - Describe only what the file holds, and tag it `[Dnnn]`. Where the record is thin, the piece explains and argues instead of describing. A scene built on a record names the record once in its section, in a clause: "the prosecutor's report", "the 911 recordings", "the body-camera video".
 - Quotations of four words or more are copied from `quotes.md` with their `[Qn]` tag; a paraphrase carries no quotation marks. "Said" is the default verb. The writer's own interviews say "told me"; documents say "wrote", "told the police", "according to".
+- Off the record stays out, and nothing infers it: an on-record half of an answer is printed without the conclusion the withdrawn half implies.
+- A study is named at its first use (authors, journal or outlet, year); "researchers found" is not an attribution.
 - Introduce before you refer: "a house" first, "the house" after. A pronoun has one possible owner.
 - A fact tag anywhere on a paragraph covers its sentences; names listed in `names:` need no tag. Exact figures where they matter, round ones where they do not; at most 8 figures in a paragraph.
 - The controlling idea is said once, in the nut, in the reader's words. A second statement is preaching.
@@ -92,7 +94,7 @@ Then, in one turn, run the lint and read its report; in the next, fix everything
 python3 <skill>/scripts/lint_article.py article.md --facts research/facts.md --quotes research/quotes.md --details research/details.md --json audit/lint.json | tee audit/report.txt
 ```
 
-## Step 5: the rewrite (2 to 3 turns)
+## Step 5: the rewrite (2 turns)
 
 The piece is now written; it is not yet done. "The way to do a piece of writing is three or four times over, never once" (McPhee). Four passes, in this order, each recorded in `revision-log.md`:
 
@@ -101,11 +103,11 @@ The piece is now written; it is not yet done. "The way to do a piece of writing 
 3. **Greening**: cut the planned share, 10 per cent unless the brief says otherwise. Study the finished piece for what can be left out: attach the head of one sentence to the tail of the next; remove every paragraph whose loss changes nothing; end sections earlier; if the planned ending limps, look back upstream for a better one. Cuts stay cut.
 4. **Copy edit** (`references/style.md`): indirection, "the" before introduction, ambiguous quantity, pronouns without owners, that and which, dates and titles, the publication's own style sheet. With no sheet, write plain current prose by one dictionary, never an imitation of a house. Write the clean copy with `--clean` and read it as someone who was not there.
 
-The edits of each pass go out in one turn; the lint runs once, after the copy edit. Done when: the word count after the cut is within 10 per cent of `target_words`; the boxes list in `revision-log.md` is closed; the lint reports no WARN.
+The four passes go out in two turns: boxes and the All in the first, greening and the copy edit in the second; the lint runs once, after the second. Both turns edit paragraphs in place and never rewrite a section or the file whole. Done when: the word count after the cut is within 10 per cent of `target_words`; the boxes list in `revision-log.md` is closed; the lint reports no WARN.
 
 ## Step 6: the handoff (1 turn)
 
-`handoff.md` under 120 lines from `assets/handoff.template.md`: rubric, headline, dek and pitch; words before and after the cut; sources with links; what is contested and the exact hedge used; anonymous sources with the agreed descriptions and the reason for each; the three things an editor should check first; three questions for the reviewer; risks (living persons, minors, unnamed sources, documents of unclear provenance). The checking packet in `check/`: `quotes.md` (every quotation with speaker, date and locator) and `claims.md` (every tagged claim with its row and grade) are written by the lint in the last lint run (`--packet check/`); write by hand `right-of-reply.md` (one draft message per person the piece criticizes or accuses: the specific assertions to confirm, a deadline; nobody is shown copy for approval) and `on-author.md` (what rests on the writer's own witness and cannot be checked). Append one line per pass to `revision-log.md`. Print a summary of 8 lines: sections, words before and after, lint result, accepted WARNs, the three things an editor should check first. Then stop.
+`handoff.md` under 60 lines from `assets/handoff.template.md`, pointing to the files instead of repeating them: rubric, headline, dek and pitch; words before and after the cut; the date of the newest source when the piece describes the present; what is contested and the exact hedge used; anonymous sources with the agreed descriptions and the reason for each; the three things an editor should check first; three questions for the reviewer; risks (living persons, minors, unnamed sources, documents of unclear provenance). The checking packet in `check/`: `quotes.md` (every quotation with speaker, date and locator) and `claims.md` (every tagged claim with its row and grade) are written by the lint in the last lint run (`--packet check/`); write by hand `right-of-reply.md` (one draft message per person the piece criticizes or accuses: the specific assertions to confirm, a deadline; nobody is shown copy for approval) and `on-author.md` (what rests on the writer's own witness and cannot be checked). Append one line per pass to `revision-log.md`. Print a summary of 8 lines: sections, words before and after, lint result, accepted WARNs, the three things an editor should check first. Then stop.
 
 ## Step 7: fix, only when the caller has findings (a short follow-up session)
 

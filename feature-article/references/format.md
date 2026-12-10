@@ -33,7 +33,7 @@ One checkable claim per row; `who` is the person or entity the claim is about (t
 | Q1 | Rose Ponzi | 1920-08 | I never asked where the money came from. I was afraid he would stop. | S04 p. 212 | document | none |
 ```
 
-`words` is the quotation as it will be printed, verbatim. `locator` is a page, a URL with a paragraph, a time stamp, or a notebook page. `status` is `on record`, `background` (with the description agreed, as in "a former clerk"), `document`, or `own interview` (the user's; the locator names the file and the time stamp). `edits` records fillers and false starts removed and any bracketed change; anything beyond that is a new row or a paraphrase.
+`words` is the quotation as it will be printed, verbatim. `locator` is a page, a URL with a paragraph, a time stamp, or a notebook page. `status` is `on record`, `background` (with the description agreed, as in "a former clerk"), `document`, or `own interview` (the user's; the locator names the file and the time stamp). `edits` records a false start dropped at a quotation's start and any bracketed change; a stammer or filler dropped inside the words is marked with an ellipsis; anything beyond that is a new row or a paraphrase.
 
 ## `research/details.md`
 

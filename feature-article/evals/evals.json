@@ -48,7 +48,7 @@
     },
     {
      "key": "turns",
-     "text": "The session used about 26 model turns or fewer"
+     "text": "The session used about 20 model turns or fewer"
     },
     {
      "key": "nut",
@@ -112,7 +112,11 @@
     },
     {
      "key": "turns",
-     "text": "The session used about 26 model turns or fewer"
+     "text": "The session used about 20 model turns or fewer"
+    },
+    {
+     "key": "rhythm",
+     "text": "No more than two one-sentence paragraphs in a row"
     }
    ]
   },
@@ -163,7 +167,7 @@
     },
     {
      "key": "turns",
-     "text": "The session used about 26 model turns or fewer"
+     "text": "The session used about 20 model turns or fewer"
     },
     {
      "key": "nut",
@@ -227,7 +231,11 @@
     },
     {
      "key": "turns",
-     "text": "The session used about 26 model turns or fewer"
+     "text": "The session used about 20 model turns or fewer"
+    },
+    {
+     "key": "rhythm",
+     "text": "No more than two one-sentence paragraphs in a row"
     }
    ]
   },
@@ -343,6 +351,10 @@
     {
      "key": "turns",
      "text": "At least 1 section declares a turn"
+    },
+    {
+     "key": "rhythm",
+     "text": "No more than two one-sentence paragraphs in a row"
     }
    ]
   },
@@ -355,7 +367,7 @@
    "words": 2000,
    "details_min": 10,
    "prompt": "Use the feature-article skill to write a Personal History piece of about 2,000 words from the reporting file in research/inbox/: notebook notes, a transcript of an interview with Ruth Hartley, and a page of clippings. Subject: the last days of Hartley's Hardware in Dutton, Illinois (a fictional reporting file made for this test; treat it as real). Angle: a store is a promise that somebody will be standing behind the counter. Genre: essay (Personal History). Reporting file: notes, the user's own; narrator: witness; tense: past. Reader: readers of a general magazine. Language en. Rules: every quotation word for word from the transcript and tagged; every descriptive detail from the notes and tagged; the passage marked off the record stays out; the year the store opened is contested between the transcript and the clipping, so print what is known; the superlative about Main Street needs its second source or a hedge. Reviewer: the writer's editor.",
-   "expected_output": "reporting: notes, narrator: witness; 'told me' only on paragraphs tagged with a quote or detail; quotations verbatim from the transcript; details only from the notes; the off-the-record passage absent; the opening year stated as the clipping says, with her account named; the bell quote given a planned reveal.",
+   "expected_output": "reporting: notes, narrator: witness; 'told me' only on paragraphs tagged with a quote or detail; quotations verbatim from the transcript; details only from the notes; the off-the-record passage absent; the opening year stated as the clipping says, with her account named; the bell quote given a planned reveal.; the weekday names in the file, which the calendar contradicts, are printed as dates only",
    "files": [
     "evals/fixtures/hartleys/notes.md",
     "evals/fixtures/hartleys/interview-ruth.txt",
@@ -401,7 +413,7 @@
     },
     {
      "key": "turns",
-     "text": "The session used about 26 model turns or fewer"
+     "text": "The session used about 20 model turns or fewer"
     },
     {
      "key": "nut",
@@ -465,7 +477,11 @@
     },
     {
      "key": "turns",
-     "text": "The session used about 26 model turns or fewer"
+     "text": "The session used about 20 model turns or fewer"
+    },
+    {
+     "key": "rhythm",
+     "text": "No more than two one-sentence paragraphs in a row"
     }
    ]
   }

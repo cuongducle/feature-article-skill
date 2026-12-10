@@ -3,7 +3,7 @@ name: feature-article
 description: "Writes and fact-checks long-form journalism at magazine standard, in any language: reported features, profiles, investigations, explainers, essays, criticism, interviews and personal-history pieces built on a reporting file, a graded fact ledger and verbatim quotes. Not for fiction or screenplays, news briefs under about 800 words, press releases, marketing or SEO copy, school essays, academic papers, or scripts for video or audio. Use it whenever the output is a non-fiction article meant to be read, even if the user says only 'article', 'bài báo', 'piece', 'write about X' or 'turn my interviews into a story' without naming a genre; also for an existing article or draft: fact-check it against notes or a transcript, critique, edit, or cut it by a set share, even for 'cut this draft by a third'. Trigger phrases: 'feature article', 'long-form piece', 'magazine piece', 'profile of X', 'reported piece', 'investigative article', 'New Yorker style', 'personal history from my notes', 'cut a draft'."
 license: Complete terms in LICENSE.txt
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   requirements: "Python 3.9+ standard library for the scripts; any coding agent that can search the web, read a page, write files and run a shell command"
 ---
 
@@ -17,7 +17,7 @@ Five items decide the piece: the subject, the angle (what the piece is about, in
 
 ## Workflow
 
-Read `references/workflow.md` now and follow its seven steps in order. Budget for a 6,000-word feature: 30 research tool calls, about 26 turns, one draft, one lint pass, one fix pass, one rewrite. One turn, many calls: every independent read, search and write of a step goes out together; never poll, never wait, never read a script's source, write each file once and edit in place.
+Read `references/workflow.md` now and follow its seven steps in order. Budget for a 6,000-word feature: 30 research tool calls, about 20 turns, one draft in two chunks, one lint pass, one fix pass, one rewrite. One turn, many calls: every independent read, search and write of a step goes out together; never poll, never wait, never read a script's source, write each file once and edit in place.
 
 | Step | Freedom | What the step decides | Done when |
 |---|---|---|---|
@@ -34,8 +34,8 @@ Read `references/workflow.md` now and follow its seven steps in order. Budget fo
 Copy this into your first response and tick it as you go. A tick means the check passed, not that the step was attempted; if a check fails, go back to its step before moving on.
 
 - [ ] Intake closed: no open question, or at most 3 asked with defaults; brief written with its `assumptions:` line; genre, drive and `reporting:` chosen
-- [ ] Ledger: every load-bearing claim graded A or B; every C-grade row marked as legend or own telling; every superlative has an A row
-- [ ] Quotes: every quotation of four words or more is verbatim in `research/quotes.md` with speaker, date and locator; no composite quote; anonymity recorded with its reason
+- [ ] Ledger: every load-bearing claim graded A or B; every C-grade row marked as legend or own telling; every superlative has an A row; for a piece about the present, the newest source is under six months old
+- [ ] Quotes: every quotation of four words or more is verbatim in `research/quotes.md` with speaker, date and locator; no composite quote; every trim marked or recorded; anonymity recorded with its reason; nothing inferred from an off-the-record answer
 - [ ] Details: every descriptive detail is in `research/details.md` with a locator; nothing is sensed, thought or said that no file records
 - [ ] People: every person the piece names is in `research/people.md` with a checked spelling and a right-of-reply status
 - [ ] Pitch: 5 headlines scored, the chosen one short by the publication's measure and keeping only promises the piece keeps; 3 deks (standfirst, subhead or sapo); the lead is an id in the file; the ending is a line you already have
@@ -87,7 +87,7 @@ One word per thing. **Subject**: what the piece is about, a person, event, quest
 - **The standard, not the house**: what is taken from the reference magazine is its standard of proof, structure and revision. Its own habits (spelling, headline length, department names) are not in this skill; write in the publication's own style.
 - **The pitch comes before the plan**: the headline names the subject, is short by the publication's measure (the reference magazine's median is 6 words) and keeps only promises the piece keeps; the dek is one sentence naming subject and angle; the lead is a moment already in the file; the ending is known before the first sentence (McPhee 2013).
 - **Structure comes from the material** (McPhee 2011, 2013): cards sorted until an order appears, an anchored card beside a free one, chronology where it exists and themes where it does not, white space saying what the writer should not. Anecdote and reflection alternate; a piece with only one of them fails (Glass).
-- **A scene is written only from a record** (Canby 2002; the Malcolm case): the session was never there. What no note, transcript or document holds is not written; another reporter's scene is named as theirs, and a scene built on a record names the record once in its section.
+- **A scene is written only from a record** (Canby 2002; the Malcolm case): the session was never there. What no note, transcript or document holds is not written; another reporter's scene is named as theirs, and a scene built on a record names the record once in its section. An answer given off the record leaves no trace and no inference.
 - **Say what you know** (Helfand 2025): when sources disagree, print the narrower true statement rather than a hedge; hedge once, where it belongs; a superlative needs two sources or a record.
 - **Nobody approves copy** (Canby): sources confirm facts and flag errors; they do not edit. People the piece criticizes get the specific assertions to answer before publication: a controlled explosion before, not after.
 - **Order of telling creates the feeling** (Brewer and Lichtenstein 1982; Knobloch et al. 2004): curiosity, suspense, one genuine turn; never the inverted pyramid outside a brief.

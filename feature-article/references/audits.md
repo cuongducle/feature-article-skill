@@ -23,7 +23,8 @@ Reads `article.md`, `research/facts.md`, `research/quotes.md`, `research/details
 5. Hunt the "too good to check" facts: a first, an only, a largest, a record; a coincidence; a round number; the quotation that is too perfect. Each needs an A row.
 6. Logic and fairness, which fell to the checkers under deadline (Canby 2002): does the framing follow from the evidence, is a side of the story missing, does a criticized person get their best case, are quotations used as they were meant?
 7. The right-of-reply list: every person criticized or accused has a draft in `check/right-of-reply.md` that names the specific assertions; nobody is shown copy to approve.
-8. Scenes under `reporting: web` or `documents`: each section built on a record names that record once, in a clause, so the reader knows who saw it.
+8. Quotations: one that begins after a false start or drops a stammer carries an ellipsis or an `edits` entry; an answer given partly off the record appears only as its on-record words, with no inference from the rest. For a piece that describes the present, the date of the newest source is stated.
+9. Scenes under `reporting: web` or `documents:`: each section built on a record names that record once, in a clause, so the reader knows who saw it.
 
 Most lines pass. EMBELLISHED is where writers get attacked by the people they wrote about; keep only what a source documents, or frame it as the writer's reading ("he writes later that..."). Read questions, fragments and rhetorical lines as rhetoric, not as claims.
 

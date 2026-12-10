@@ -17,7 +17,7 @@ The skill is written for any coding agent that can read files, write files, run 
 - Write the piece one section per edit, not three.
 - Keep the plan lean: the frontmatter plus metadata lines only, no prose.
 - Trust the lint over prose: every rule the lint checks is written into the files; every rule it cannot check is listed in `SKILL.md`.
-- For a model that over-writes: the budget is 30 tool calls and about 26 turns; stop at done-when, not at exhaustion, and stop for good after the handoff.
+- For a model that over-writes: the budget is 30 tool calls and about 20 turns; stop at done-when, not at exhaustion, and stop for good after the handoff.
 - For a model that under-reports: the done-when list in `references/workflow.md` is the minimum; the lint's `--plan` refuses a plan whose fact, quote and detail ids are not in the files.
 - For any model: the first-person guard of the lint is the backstop for the one error a model makes that a human writer cannot, describing a room it never entered.
 

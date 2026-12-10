@@ -118,6 +118,9 @@ def main():
         check("reflection", "Every third of the piece has a section that steps back", any(L.yes(s, "reflection") for s in secs) and sum(1 for s in secs if L.yes(s, "reflection")) >= 2, f"{sum(1 for s in secs if L.yes(s, 'reflection'))} reflection sections")
         check("lead", "The first section cites the lead id chosen in the pitch", bool(meta.get("lead")) and meta["lead"] in L.ids_of(secs[0]), f"lead={meta.get('lead')}")
         check("sections", "Every section has at least two paragraphs and its metadata", all(len(s["paras"]) >= 2 and all(k in s["meta"] for k in ("part", "function", "turn", "scene", "reflection")) for s in secs), f"{sum(1 for s in secs if len(s['paras']) >= 2)}/{len(secs)} sections with two or more paragraphs")
+        import itertools
+        runs = max((len(list(g)) for sec in secs for one, g in itertools.groupby(len(L.split_sentences(L.bare(p), (meta.get("language") or "en").lower())) == 1 for p in sec["paras"]) if one), default=0)
+        check("rhythm", "No more than two one-sentence paragraphs in a row", runs <= 2, f"longest run {runs}")
         over = [s["id"] for s in secs for p in s["paras"] if len(L.FIG.findall(L.bare(p))) > 8]
         check("numbers", "No paragraph carries more than 8 figures", not over, f"paragraphs over 8 in: {', '.join(sorted(set(over))) or 'none'}")
         qnorm = [L.norm(re.sub(r"\s+", " ", r.get("words", "")), (meta.get("language") or "en").lower()) for r in qs]
