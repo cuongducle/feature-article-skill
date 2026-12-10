@@ -6,7 +6,7 @@
 ## Why now
 
 ## Headlines (five, scored with the checklist in references/pitch.md)
-| # | headline | names the subject | carries the angle | 3 to 12 words | keeps its promises | score |
+| # | headline | names the subject | carries the angle | short by the publication's measure | keeps its promises | score |
 |---|---|---|---|---|---|---|
 | 1 | | | | | | |
 | 2 | | | | | | |
@@ -16,7 +16,7 @@
 
 Chosen: (headline)
 
-## Deks (three, one sentence each, 10 to 30 words)
+## Deks (three, one sentence each: the publication's standfirst, subhead or sapo)
 1.
 2.
 3.

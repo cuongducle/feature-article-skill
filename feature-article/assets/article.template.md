@@ -1,6 +1,6 @@
 ---
-headline: (3 to 12 words, from pitch.md; keeps only promises the piece keeps)
-dek: (one sentence, 10 to 30 words: subject, angle, what the piece does)
+headline: (from pitch.md; short by the publication's measure; keeps only promises the piece keeps)
+dek: (one sentence: subject, angle, what the piece does; length by the publication's measure)
 rubric: (the publication's section or desk, if it has one; optional)
 genre: (one row of references/genres.md)
 drive: character | event | question | system | place | idea | work
