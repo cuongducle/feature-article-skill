@@ -88,11 +88,11 @@
     },
     {
      "key": "headline",
-     "text": "The headline is 3 to 12 words with at most 2 numbers"
+     "text": "The headline is within the brief's word range (default 3 to 12) with at most 2 numbers"
     },
     {
      "key": "dek",
-     "text": "The dek is 10 to 30 words"
+     "text": "The dek is within the brief's word range (default 10 to 30)"
     },
     {
      "key": "rewrite",
@@ -203,11 +203,11 @@
     },
     {
      "key": "headline",
-     "text": "The headline is 3 to 12 words with at most 2 numbers"
+     "text": "The headline is within the brief's word range (default 3 to 12) with at most 2 numbers"
     },
     {
      "key": "dek",
-     "text": "The dek is 10 to 30 words"
+     "text": "The dek is within the brief's word range (default 10 to 30)"
     },
     {
      "key": "rewrite",
@@ -318,11 +318,11 @@
     },
     {
      "key": "headline",
-     "text": "The headline is 3 to 12 words with at most 2 numbers"
+     "text": "The headline is within the brief's word range (default 3 to 12) with at most 2 numbers"
     },
     {
      "key": "dek",
-     "text": "The dek is 10 to 30 words"
+     "text": "The dek is within the brief's word range (default 10 to 30)"
     },
     {
      "key": "rewrite",
@@ -441,11 +441,11 @@
     },
     {
      "key": "headline",
-     "text": "The headline is 3 to 12 words with at most 2 numbers"
+     "text": "The headline is within the brief's word range (default 3 to 12) with at most 2 numbers"
     },
     {
      "key": "dek",
-     "text": "The dek is 10 to 30 words"
+     "text": "The dek is within the brief's word range (default 10 to 30)"
     },
     {
      "key": "rewrite",

@@ -1,7 +1,7 @@
 ---
 headline: (3 to 12 words, from pitch.md; keeps only promises the piece keeps)
 dek: (one sentence, 10 to 30 words: subject, angle, what the piece does)
-rubric: (the department: one row of references/genres.md)
+rubric: (the publication's section or desk, if it has one; optional)
 genre: (one row of references/genres.md)
 drive: character | event | question | system | place | idea | work
 language: en
@@ -9,7 +9,9 @@ target_words: 6000
 reporting: notes | documents | web
 narrator: absent | witness | participant
 tense: past | present
-style: (new-yorker for the English sheet in references/style.md, or the publication's own; optional)
+style: (optional: a house sheet the lint knows, such as new-yorker; set it only when the target is that house)
+headline_words: (optional: the publication's headline range, e.g. 10-20; the lint enforces it when set)
+dek_words: (optional: the publication's dek range, e.g. 20-40)
 names: (the people and places that recur, comma separated; they need no tag in the prose)
 lead: (the Q, D or F id of the moment, person or sentence that opens the piece)
 protagonist: (a person, a question, a system, a place, an idea or a work)

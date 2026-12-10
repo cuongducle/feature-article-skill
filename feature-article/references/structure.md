@@ -30,7 +30,7 @@ The first sentence is a promise about the kind of piece that follows. It is a pe
 
 ## The nut
 
-The nut is the paragraph that tells the reader what the writer is up to (Scanlan 2003): what the piece is about and why now, in plain words. In the magazine it carries no label, is one paragraph, and lands between the fifth and the twelfth paragraph of a reported piece (in the measured openings, between 100 and 1,400 words in): "Plaquemines has the distinction, a dubious one, of being among the fastest-disappearing places on Earth." It may name the evidence. It does not give the ending away.
+The nut is the paragraph that tells the reader what the writer is up to (Scanlan 2003): what the piece is about and why now, in plain words. In the magazine it carries no label, is one paragraph, and lands between the fifth and the twelfth paragraph of a reported piece (in the measured openings, between 100 and 1,400 words in): "Plaquemines has the distinction, a dubious one, of being among the fastest-disappearing places on Earth." It may name the evidence. It does not give the ending away. In an essay or a piece of criticism the nut is the thesis, and it may open the piece; it still comes once, early.
 
 ## Anecdote and reflection
 

@@ -48,7 +48,7 @@ Never copy page text into the files. Claims, quotes, details only.
 
 The pitch is what an editor approves before a word is written (`references/pitch.md`). Write `pitch.md` from `assets/pitch.template.md`: the one-sentence pitch, why now, five headlines scored with the checklist, three deks, the lead (the id in the file of the moment, person or sentence that opens the piece), the ending in one line, the reader's "so what", the cards (Step 3 needs them), access and risks (who will be unhappy, what you lack). In an interactive session show the two best headlines and the pitch and let the user choose; in a non-interactive session choose by score and record the choice under `assumptions:` in `brief.md`.
 
-Done when: the headline is 3 to 12 words and keeps only promises the piece can keep; the dek is one sentence of 10 to 30 words that names the subject and the angle; the lead names an id in the file; the ending is a line you already have, or the plan names its type; every accusation has an A-grade row behind it or a named accuser on the record.
+Done when: the headline keeps only promises the piece can keep and is short by the publication's measure (write it in the frontmatter as `headline_words: 3-12` to enforce it; the reference magazine's is 3 to 12); the dek is one sentence that names the subject and the angle (`dek_words: 10-30` by default); the lead names an id in the file; the ending is a line you already have, or the plan names its type; every accusation has an A-grade row behind it or a named accuser on the record.
 
 ## Step 3: the plan (2 to 3 turns)
 
@@ -99,9 +99,9 @@ The piece is now written; it is not yet done. "The way to do a piece of writing 
 1. **Boxes** (`references/style.md`): read the whole draft and list every word or phrase that is not quite right or could be better: weak verbs, abstractions where the file holds a detail, thesaurus words, fad words, stacked hedges, intensifiers. Then replace each, from the dictionary's distinctions rather than a thesaurus; where nothing better occurs, delete.
 2. **The All**: read the lint's repeated-word report. A distinctive word appears once unless it is a name or a term of art.
 3. **Greening**: cut the planned share, 10 per cent unless the brief says otherwise. Study the finished piece for what can be left out: attach the head of one sentence to the tail of the next; remove every paragraph whose loss changes nothing; end sections earlier; if the planned ending limps, look back upstream for a better one. Cuts stay cut.
-4. **Copy edit** (`references/style.md`): indirection, "the" before introduction, ambiguous quantity, pronouns without owners, that and which, dates and titles, the publication's style sheet (`--style` for the English sheet in this skill). Write the clean copy with `--clean` and read it as someone who was not there.
+4. **Copy edit** (`references/style.md`): indirection, "the" before introduction, ambiguous quantity, pronouns without owners, that and which, dates and titles, the publication's own style sheet. With no sheet, write plain current prose by one dictionary, never an imitation of a house (the reference magazine's sheet exists in this skill as an opt-in, `style: new-yorker`, for a piece aimed at that magazine). Write the clean copy with `--clean` and read it as someone who was not there.
 
-The edits of each pass go out in one turn; the lint runs once, after the copy edit. Done when: the word count after the cut is within 10 per cent of `target_words`; the boxes list in `revision-log.md` is closed; the lint, with `--style` when the sheet applies, reports no WARN.
+The edits of each pass go out in one turn; the lint runs once, after the copy edit. Done when: the word count after the cut is within 10 per cent of `target_words`; the boxes list in `revision-log.md` is closed; the lint reports no WARN.
 
 ## Step 6: the handoff (1 turn)
 

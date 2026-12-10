@@ -9,7 +9,7 @@ usage: lint_article.py ARTICLE.md [--plan] [--facts research/facts.md] [--quotes
 --facts    check that every [Fxxx] cited exists in the ledger and that each figure is in the rows its paragraph cites
 --quotes   check that every quotation of four words or more is verbatim in the quotes file and cited by its id
 --details  check that every [Dnn] cited exists in the details file
---style    apply the English house sheet of references/style.md (also on when the frontmatter says `style: new-yorker`)
+--style    apply the reference magazine's English house sheet (opt-in: only this flag or `style: new-yorker` in the frontmatter; never the default)
 --clean    also write the copy without tags or metadata, sections separated by a line with one asterisk
 
 Rules the parser applies: a tag anywhere on a paragraph covers every sentence on that paragraph; sentences are not
@@ -221,15 +221,30 @@ def long_span(sp, lang):
     return len(sp.split()) >= LANG.get(lang, LANG["en"])["min_quote"] if not is_cjk(lang) else len(sp) >= LANG[lang]["min_quote"]
 
 
-def numbers_in(text, with_dates=False):
+NUM_RE_DE = re.compile(r"(\$|€|£)?\s?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?\s?(Tausend|Millionen|Milliarden|Prozent|nghìn|ngàn|triệu|tỷ|phần trăm|%|per cent)?", re.I)
+SCALE_DE = {"tausend": 1e3, "millionen": 1e6, "milliarden": 1e9, "prozent": 1.0, "nghìn": 1e3, "ngàn": 1e3, "triệu": 1e6, "tỷ": 1e9, "phần trăm": 1.0, "%": 1.0, "per cent": 1.0}
+DOT_THOUSANDS = ("de", "vi")  # 1.000 and 1,5 against 1,000 and 1.5
+
+
+def numbers_in(text, with_dates=False, lang="en"):
+    """Figures with their value, read in the language's own convention: dot thousands and comma decimals in German and Vietnamese."""
     out = []
-    for m in NUM_RE.finditer(text):
-        raw = m.group(2)
-        try:
-            v = float(raw.replace(",", ""))
-        except ValueError:
-            continue
-        out.append((m.group(0).strip().strip(","), v * SCALE.get((m.group(3) or "").lower(), 1.0)))
+    if lang in DOT_THOUSANDS:
+        for m in NUM_RE_DE.finditer(text):
+            dec = m.group(3)
+            try:
+                v = float(m.group(2).replace(".", "") + ("." + dec if dec else ""))
+            except ValueError:
+                continue
+            out.append((m.group(0).strip().strip(","), v * SCALE_DE.get((m.group(4) or "").lower(), 1.0)))
+    else:
+        for m in NUM_RE.finditer(text):
+            raw = m.group(2)
+            try:
+                v = float(raw.replace(",", ""))
+            except ValueError:
+                continue
+            out.append((m.group(0).strip().strip(","), v * SCALE.get((m.group(3) or "").lower(), 1.0)))
     if with_dates:
         for d in re.finditer(r"\b(1[5-9]\d\d|20\d\d)(?:-(\d{2}))?(?:-(\d{2}))?", text):
             out.append((d.group(0), float(d.group(1))))
@@ -238,6 +253,11 @@ def numbers_in(text, with_dates=False):
             if d.group(3):
                 out.append((d.group(0), float(d.group(3))))
     return out
+
+
+def word_range(spec, default):
+    m = re.match(r"^\s*(\d+)\s*(?:-|–|to| )\s*(\d+)\s*$", spec or "")
+    return (int(m.group(1)), int(m.group(2))) if m else default
 
 
 def covered(v, pool):
@@ -306,7 +326,7 @@ def main():
     qrows = {r["id"]: r for r in parse_table(a.quotes) if re.fullmatch(r"Q\d+", r.get("id", ""))} if a.quotes else {}
     qnorm = {qid: norm(re.sub(r"\s+", " ", r.get("words", "")), lang) for qid, r in qrows.items()}
     drows = {r["id"]: r for r in parse_table(a.details) if re.fullmatch(r"D\d+", r.get("id", ""))} if a.details else {}
-    pool_all = [v for r in ledger.values() for _, v in numbers_in(r.get("claim", "") + " " + r.get("note", "") + " " + r.get("date", ""), with_dates=True)]
+    pool_all = [v for r in ledger.values() for _, v in numbers_in(r.get("claim", "") + " " + r.get("note", "") + " " + r.get("date", ""), with_dates=True, lang=lang)]
 
     lines, issues = [], []
 
@@ -325,7 +345,7 @@ def main():
 
     # ---------- plan checks (always) ----------
     plan = metrics["plan"]
-    for k in ("genre", "drive", "rubric", "headline", "dek", "names", "lead", "question", "controlling_idea", "sequence", "ending", "turns", "reveals", "reporting", "narrator", "protagonist", "want", "obstacle", "stakes", "competing_answers"):
+    for k in ("genre", "drive", "headline", "dek", "names", "lead", "question", "controlling_idea", "sequence", "ending", "turns", "reveals", "reporting", "narrator", "protagonist", "want", "obstacle", "stakes", "competing_answers"):
         if not meta.get(k):
             say("WARN", f"frontmatter misses `{k}`" + (" (needed before drafting)" if a.plan else ""))
     ids = [s["id"] for s in sections]
@@ -355,16 +375,18 @@ def main():
         elif mm.group(1) not in ids:
             say("WARN", f"reveal '{q.strip()[:40]}' planned at unknown section {mm.group(1)}")
     headline, dek = meta.get("headline", ""), meta.get("dek", "")
+
+    hw, dw = word_range(meta.get("headline_words"), (3, 12)), word_range(meta.get("dek_words"), (10, 30))
     if headline:
         nw = len(headline.split())
-        if not 3 <= nw <= 12:
-            say("WARN", f"headline is {nw} words; the measured range is 3 to 12 (median 6)")
+        if not hw[0] <= nw <= hw[1]:
+            say("WARN" if meta.get("headline_words") else "INFO", f"headline is {nw} words; {'the brief sets' if meta.get('headline_words') else 'the reference magazine measures'} {hw[0]} to {hw[1]}" + ("" if meta.get("headline_words") else " (median 6). Set `headline_words:` in the frontmatter to enforce your publication's"))
         if names and not any(n in headline.lower() for n in names):
             say("INFO", "headline names no one from `names:`; fine when the angle carries it, weak when it does not")
         if len(re.findall(r"\d[\d,\.]*", headline)) > 2:
             say("WARN", "headline carries more than 2 numbers")
-    if dek and not 10 <= len(dek.split()) <= 30:
-        say("WARN", f"dek is {len(dek.split())} words; the measured range is 10 to 30 (median 20)")
+    if dek and not dw[0] <= len(dek.split()) <= dw[1]:
+        say("WARN" if meta.get("dek_words") else "INFO", f"dek is {len(dek.split())} words; {'the brief sets' if meta.get('dek_words') else 'the reference magazine measures'} {dw[0]} to {dw[1]}" + ("" if meta.get("dek_words") else " (median 20). Set `dek_words:` to enforce your publication's"))
     declared = re.findall(r"P\d+", meta.get("turns", ""))
     turn_secs = [s["id"] for s in sections if yes(s, "turn")]
     plan["turn_sections"] = turn_secs
@@ -433,9 +455,9 @@ def main():
             pw = count_tokens(bp, lang)
             if pw > 220:
                 say("WARN", f"{s['id']} paragraph of {pw} words; the measured average is 74 to 168, split it")
-            pool = [v for fid in fids if fid in ledger for _, v in numbers_in(ledger[fid].get("claim", "") + " " + ledger[fid].get("note", "") + " " + ledger[fid].get("date", ""), with_dates=True)] or pool_all
+            pool = [v for fid in fids if fid in ledger for _, v in numbers_in(ledger[fid].get("claim", "") + " " + ledger[fid].get("note", "") + " " + ledger[fid].get("date", ""), with_dates=True, lang=lang)] or pool_all
             else_where = []
-            for raw, v in numbers_in(bp):
+            for raw, v in numbers_in(bp, lang=lang):
                 if v < 1000 and float(v).is_integer() and 1500 <= v <= 2100:
                     ok = any(abs(v - x) < 0.5 for x in pool)
                 else:
@@ -443,7 +465,7 @@ def main():
                 if not ok and not covered(v, pool_all):
                     say("WARN", f"{s['id']} figure not in the rows it cites: {raw!r} (tag the row that holds it, or fix the number)")
                 elif not ok:
-                    holders = [fid for fid, r in ledger.items() if covered(v, [x for _, x in numbers_in(r.get("claim", "") + " " + r.get("note", "") + " " + r.get("date", ""), with_dates=True)])]
+                    holders = [fid for fid, r in ledger.items() if covered(v, [x for _, x in numbers_in(r.get("claim", "") + " " + r.get("note", "") + " " + r.get("date", ""), with_dates=True, lang=lang)])]
                     else_where.append((raw, holders[:4]))
             if else_where:
                 add = sorted({fid for _, fids in else_where for fid in fids})
@@ -603,8 +625,9 @@ def main():
         say("WARN", f"{inten} intensifiers (very, really, incredibly) in {all_words} words; more than 3 per 1,000")
     if sections[0]["paras"]:
         first = split_sentences(bare(sections[0]["paras"][0]), lang)
+        narrative = (meta.get("genre") or "").strip().lower() in ("reported feature", "profile", "investigation", "explainer", "personal history", "essay (personal history)")
         if first and re.match(r"^(in \d{4}|\d{4}|(" + MONTHS + r") \d)", first[0], re.I):
-            say("WARN", f"the lead starts with a date: {first[0][:60]}; open on a moment, a person or a strange true sentence")
+            say("WARN" if narrative else "INFO", f"the lead starts with a date: {first[0][:60]}; a narrative piece opens on a moment, a person or a strange true sentence")
         if any(x in " ".join(sections[0]["paras"]).lower() for x in ("in recent years", "in today's society", "throughout history")):
             say("WARN", "the lead opens with a survey phrase (in recent years, in today's society, throughout history)")
     ending = meta.get("ending", "")

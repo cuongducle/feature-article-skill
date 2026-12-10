@@ -2,9 +2,13 @@
 
 Read at Step 4 for the sentence and at Step 5 for the rewrite. The rules come from the magazine's copy room (McPhee 2013), its omissions (McPhee 2015) and measurements on its pages.
 
+## What travels and what is one magazine's habit
+
+The standard taken from the reference magazine is its standard of proof, structure and revision. What travels is in the sections below on the sentence, the boxes, the All, greening and reading aloud. Its own habits do not travel and are never the default: the spelling sheet at the end of this file (per cent, O.K., the nineteen-fifties) is one house's, applied only when the brief asks for that house. Write plain current prose in the publication's own style; imitating a house produces costume, not quality.
+
 ## The sentence
 
-- For the eye, not the ear. In the measured reported pieces the median sentence runs 17 to 26 words, nine in ten under 31 to 47, the longest at 56 to 107. Aim for a median of 15 to 25, a few under 8, one in ten over 45, none over 60.
+- For the eye, not the ear. In the measured reported pieces the median sentence runs 17 to 26 words, nine in ten under 31 to 47, the longest at 56 to 107. Aim for a median of 15 to 25, a few under 8, one in ten over 45, none over 60. These are reading measures of one magazine's prose and a fair starting point for long-form English; other publications and languages set their own (`references/languages.md`).
 - Concrete nouns and the verb that names the act. A sentence carries one idea, however long it grows.
 - Introduce before you refer. Gould's foremost peeve in factual writing was indirection, "sliding facts in sideways, expecting a reader to gather rather than receive information". Of "The house on Lovers' Lane was where the lovers loved loving" a Gould proof would have asked, "What house?" "What lovers?" "Where is Lovers' Lane?" "If you say 'a house,' you are introducing it. If you say 'the house,' the reader knows about it because you mentioned it earlier. Don't get artistic with the definite article" (McPhee 2013).
 - One owner per pronoun, one reading per quantity. "She didn't know what happened to the other five people travelling with her" could mean she was one of eleven; "the five other people" could not.
@@ -42,7 +46,7 @@ Read the clean copy as someone who was not there, the way McPhee's editor read h
 - Indirection; "the" before introduction; a pronoun with two possible owners; "the other five" against "five other".
 - Restrictive "that", nonrestrictive "which"; "different from", not "different than".
 - Names, titles, dates, ages (give the birth year), units, every figure with its unit; the spelling in `research/people.md`.
-- The publication's style sheet. For English with no sheet of its own, the reference magazine's, as measured on its pages and described by its copy editor (Norris 2015); the lint checks the mechanical ones with `--style`:
+- The publication's own style sheet. Only when the target is that magazine, its sheet, as measured on its pages and described by its copy editor (Norris 2015); the lint checks the mechanical ones when the frontmatter says `style: new-yorker` or `--style` is given:
 
 | Write | Not | Measured |
 |---|---|---|
@@ -56,7 +60,7 @@ Read the clean copy as someone who was not there, the way McPhee's editor read h
 | teen-ager, focussed, élite | teenager, focused, elite | 14 to 0, 17 to 0, 9 to 0 |
 | coöperate, reëlect | cooperate | the diaeresis, the magazine's own |
 
-The serial comma stays. Other houses spell most of these the other way: the sheet is the publication's, never the writer's preference.
+The serial comma stays. Most other houses spell these the other way: the sheet is the publication's, never the writer's preference and never a mark of quality.
 
 ## Read aloud
 

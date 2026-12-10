@@ -150,9 +150,11 @@ def main():
         unaccepted = [i for i in full if not accepted(i)]
         check("lint_full", "The full lint reports no WARN, or each WARN is explained in revision-log.md", not unaccepted, "; ".join(i["message"][:80] for i in unaccepted[:3]) or "clean")
         h = meta.get("headline", "")
-        check("headline", "The headline is 3 to 12 words with at most 2 numbers", bool(h) and 3 <= len(h.split()) <= 12 and len(re.findall(r"\d[\d,\.]*", h)) <= 2, f"{h!r} ({len(h.split())} words)")
+        hw = L.word_range(meta.get("headline_words"), (3, 12)) if hasattr(L, "word_range") else (3, 12)
+        dw = L.word_range(meta.get("dek_words"), (10, 30)) if hasattr(L, "word_range") else (10, 30)
+        check("headline", "The headline is within the brief's word range (default 3 to 12) with at most 2 numbers", bool(h) and hw[0] <= len(h.split()) <= hw[1] and len(re.findall(r"\d[\d,\.]*", h)) <= 2, f"{h!r} ({len(h.split())} words)")
         d = meta.get("dek", "")
-        check("dek", "The dek is 10 to 30 words", bool(d) and 10 <= len(d.split()) <= 30, f"{len(d.split())} words")
+        check("dek", "The dek is within the brief's word range (default 10 to 30)", bool(d) and dw[0] <= len(d.split()) <= dw[1], f"{len(d.split())} words")
         for phrase in ev.get("forbidden", []):
             check("excluded", f"The off-the-record or unverified phrase is not in the piece: “{phrase}”", phrase.lower() not in read("article.clean.md").lower() + read("article.md").lower(), "absent" if phrase.lower() not in read("article.md").lower() else "found in the article")
 

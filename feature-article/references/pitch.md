@@ -4,6 +4,8 @@ The pitch decides whether the piece gets written and read as one thing; the draf
 
 ## What the evidence says (the reference magazine, December 2026)
 
+The table is one magazine's shapes, and its numbers are habits, not quality. What travels: the headline names the subject and keeps its promises, the dek says in one sentence what the piece is about and what it does, the lead is a moment from the file, the ending is known first. For another publication, measure its own headlines and deks and write the ranges in the frontmatter (`headline_words: 10-20`, `dek_words: 20-40`); the lint enforces what the brief sets and only reports its default ranges.
+
 | Measure | Finding | Source |
 |---|---|---|
 | Headline length | 128 items in ten section feeds: median 6 words, range 3 to 13; 34 begin with "The"; 8 use a colon; 11 are questions | measured |
@@ -16,7 +18,7 @@ The measured shapes: "The Mar-a-Lago Profiteers" over "In a climate of corruptio
 
 ## Rubric
 
-The department the piece belongs to (your genre row in `references/genres.md`). It tells the reader what to expect and the editor where to slot it.
+The section, desk or rubric the piece belongs to, where the publication has one (the reference magazine's departments are the examples in `references/genres.md`). It tells the reader what to expect and the editor where to slot it; leave it empty for a publication without sections.
 
 ## Headline
 
@@ -24,13 +26,13 @@ Five candidates, then score each with the checklist and take the highest; ties g
 
 1. Names the subject: a person, a place, a thing, a phrase people recognize, or the work.
 2. Carries the angle in one word: a verb of change, a contradiction, a word from the piece.
-3. 3 to 12 words.
+3. Short by the publication's measure (the reference magazine's: 3 to 12 words, median 6).
 4. Keeps only promises the piece keeps. No accusation in a headline unless an A-grade row stands behind it.
 5. One candidate is a noun phrase ("The Mar-a-Lago Profiteers"), one a quotation from the file, one a plain statement of the angle, one a question; the fifth is free.
 
 ## Dek
 
-Three candidates, one sentence each, 10 to 30 words: the subject, the angle, and what the piece does (writes, reports, on). Say why now when there is a reason. No "you won't believe", no question stacked on question, no pile of numbers.
+Three candidates, one sentence each (the reference magazine's deks run 10 to 30 words; elsewhere the same sentence is a standfirst, a subhead or a sapo): the subject, the angle, and what the piece does. Say why now when there is a reason. No "you won't believe", no question stacked on question, no pile of numbers.
 
 ## The one-sentence pitch
 
