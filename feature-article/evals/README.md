@@ -39,6 +39,17 @@ With an underspecified request ("write me an article about insulin prices") the 
 
 The turn plan at the top of `references/workflow.md` was written after the first runs (33 and 39 turns); the second runs took 23 and 26.
 
+### Blind test (December 10, 2026)
+
+Two texts per topic: one written with the skill (v1.2.0), one by the same model with no skill loaded, from the same brief (the notes-based brief handed both writers the same rules). A script shuffled them into X and Y and sealed the mapping. Three fresh-context graders per topic scored six criteria from 1 to 5 plus a publish decision from 1 to 5, without the mapping; separate sessions fact-checked the Camp Fire texts (24 sampled claims each) and the outside facts of the notes-based texts; a script compared every quotation of the notes-based texts with the reporting file. The mapping was opened after all of it.
+
+| Topic | Graders' mean of 30 (skill, no skill) | Publish decision of 5 (skill, no skill) | Preference votes of 3 (skill, no skill) | Graders' suspected items (skill, no skill) | Time and turns (skill, no skill) |
+|---|---|---|---|---|---|
+| Camp Fire, web | 24.33, 21.33 | 4.00, 3.00 | 3, 0 | 24, 24 | 43.6 min 27 turns; 34.4 min 106 turns |
+| Hartley's, notes | 24.33, 23.00 | 4.00, 3.33 | 2, 1 | 21, 23 | 40.8 min 20 turns; 13.2 min 15 turns |
+
+What the graders saw: on the web-reported piece the skill's text was the more careful with uncertainty (two reports, two timings; 84 against 85 dead) and the fairer to the town and the company, while the no-skill text was the more ambitious and carried more specifics nobody could source; on the notes-based essay the skill's text had a real turn and kept to the record, while the no-skill text kept every stammer but altered one time, printed an inference from the off-the-record answer, and built a meaning for a gesture that no file supports. Limits: the graders are language models, as is the writer; the Camp Fire fact-check reached only part of the record (many sources refused automated access, so "not found" is not "false"); the no-skill runs were given the same brief, rules included; and no text was rated "publish as is".
+
 ## Baseline
 
 Not yet measured for this skill; record it before comparing versions. The skill exists to change what a one-turn answer leaves out: no ledger, no locators for quotations, scenes written as if the writer had been there, no right of reply, no stated uncertainties. A run that regresses on any of them fails even when the lint passes.
