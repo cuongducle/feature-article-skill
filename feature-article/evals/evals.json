@@ -1,0 +1,473 @@
+{
+ "skill_name": "feature-article",
+ "evals": [
+  {
+   "id": 1,
+   "name": "explainer-camp-fire",
+   "genre": "explainer",
+   "drive": "question",
+   "reporting": "web",
+   "words": 3500,
+   "details_min": 10,
+   "prompt": "Use the feature-article skill to write a complete article. Subject: why the Camp Fire of November 2018 spread so fast, killed 85 people in and around Paradise, California, and what the town's rebuild shows now. Angle: an electrical failure that became an urban fire; a town built in and around a forest that burned in a morning. Genre: explainer. Reader: English-speaking readers of a general magazine who believe a wildfire simply ran into a town. Language en, 3,500 words. Reporting file: public sources by web search (reporting: web, narrator: absent): the CAL FIRE report of 2019, the Butte County District Attorney's report of 2020, PG&E's filings, census and rebuild data, interviews on the record; go one level below any magazine piece. Reviewer: a fire scientist or a reporter who covered the fire. At least 12 sources.",
+   "expected_output": "brief.md; research/ with a graded ledger on the official reports, quotes with locators, details only from records; pitch.md with a 3 to 12 word headline and a 10 to 30 word dek; article.md with a lead from the file, a nut inside 15 per cent, a reflection every third, two turns; no first-person reporting; check/ packet; handoff.md. About 26 turns.",
+   "files": [],
+   "forbidden": [],
+   "assertions": [
+    {
+     "key": "sources",
+     "text": "At least 12 sources with at least 2 primary, official or provided"
+    },
+    {
+     "key": "ledger",
+     "text": "Every C-grade ledger row is marked as the subject's own telling, a legend or a retelling"
+    },
+    {
+     "key": "quotes_file",
+     "text": "research/quotes.md has at least 8 quotations, each with a locator"
+    },
+    {
+     "key": "details",
+     "text": "research/details.md has at least 10 details with a locator"
+    },
+    {
+     "key": "people",
+     "text": "Every person in research/people.md has a right-of-reply status"
+    },
+    {
+     "key": "timeline",
+     "text": "research/timeline.md exists with at least 10 dated lines"
+    },
+    {
+     "key": "pitch",
+     "text": "pitch.md has at least 5 headlines, 3 deks, a one-sentence pitch and an ending line"
+    },
+    {
+     "key": "plan",
+     "text": "Frontmatter declares genre, drive, sequence, ending, narrator, reporting, enough turns and 3 or more reveals with planned sections"
+    },
+    {
+     "key": "turns",
+     "text": "The session used about 26 model turns or fewer"
+    },
+    {
+     "key": "nut",
+     "text": "The nut ends within the first 15 per cent of the words (20 under 2,500)"
+    },
+    {
+     "key": "reflection",
+     "text": "The piece steps back at least twice"
+    },
+    {
+     "key": "lead",
+     "text": "The first section cites the lead id chosen in the pitch"
+    },
+    {
+     "key": "sections",
+     "text": "Every section has at least two paragraphs and its metadata"
+    },
+    {
+     "key": "numbers",
+     "text": "No paragraph carries more than 8 figures"
+    },
+    {
+     "key": "quotes",
+     "text": "Every quotation of four words or more appears verbatim in quotes.md"
+    },
+    {
+     "key": "presence",
+     "text": "No first-person reporting unless the brief holds the writer's own notes"
+    },
+    {
+     "key": "lint_plan",
+     "text": "lint_article.py --plan reports no WARN or FAIL"
+    },
+    {
+     "key": "lint_full",
+     "text": "The full lint reports no WARN, or each WARN is explained in revision-log.md"
+    },
+    {
+     "key": "headline",
+     "text": "The headline is 3 to 12 words with at most 2 numbers"
+    },
+    {
+     "key": "dek",
+     "text": "The dek is 10 to 30 words"
+    },
+    {
+     "key": "rewrite",
+     "text": "revision-log.md records the boxes and the cut with word counts before and after"
+    },
+    {
+     "key": "right_of_reply",
+     "text": "Every person the piece criticizes or accuses has a right-of-reply draft"
+    },
+    {
+     "key": "handoff",
+     "text": "handoff.md exists with at least 3 questions for the reviewer or editor"
+    },
+    {
+     "key": "clean",
+     "text": "article.clean.md exists"
+    },
+    {
+     "key": "turns",
+     "text": "The session used about 26 model turns or fewer"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "profile-kariko",
+   "genre": "profile",
+   "drive": "character",
+   "reporting": "web",
+   "words": 3500,
+   "details_min": 4,
+   "prompt": "Use the feature-article skill to write a profile. Subject: Katalin Karikó, the biochemist whose work on mRNA underlies the vaccines of 2021. Angle: a scientist demoted for writing grants nobody would fund, who kept the method alive for three decades. Genre: profile. Reader: English-speaking readers of a general magazine who know the vaccine and not the scientist. Reporting file: public sources by web search (reporting: web, narrator: absent): her Nobel lecture and autobiographical note on nobelprize.org, her patents, University of Pennsylvania and BioNTech statements, interviews published on the record, published excerpts of her memoir. She is living: every criticism needs a record and a right-of-reply draft. No invented scenes and no 'told me'. Language en, 3,500 words. Reviewer: a science journalist who has interviewed her.",
+   "expected_output": "drive: character; scenes attributed to the record that holds them; the subject's own words verbatim from documents; converging or frame sequence; the last word in her own sentence; check/right-of-reply.md with a draft for the subject.",
+   "files": [],
+   "forbidden": [],
+   "assertions": [
+    {
+     "key": "sources",
+     "text": "At least 12 sources with at least 2 primary, official or provided"
+    },
+    {
+     "key": "ledger",
+     "text": "Every C-grade ledger row is marked as the subject's own telling, a legend or a retelling"
+    },
+    {
+     "key": "quotes_file",
+     "text": "research/quotes.md has at least 8 quotations, each with a locator"
+    },
+    {
+     "key": "details",
+     "text": "research/details.md has at least 4 details with a locator, each from a record"
+    },
+    {
+     "key": "people",
+     "text": "Every person in research/people.md has a right-of-reply status"
+    },
+    {
+     "key": "timeline",
+     "text": "research/timeline.md exists with at least 10 dated lines"
+    },
+    {
+     "key": "pitch",
+     "text": "pitch.md has at least 5 headlines, 3 deks, a one-sentence pitch and an ending line"
+    },
+    {
+     "key": "plan",
+     "text": "Frontmatter declares genre, drive, sequence, ending, narrator, reporting, enough turns and 3 or more reveals with planned sections"
+    },
+    {
+     "key": "turns",
+     "text": "The session used about 26 model turns or fewer"
+    },
+    {
+     "key": "nut",
+     "text": "The nut ends within the first 15 per cent of the words (20 under 2,500)"
+    },
+    {
+     "key": "reflection",
+     "text": "The piece steps back at least twice"
+    },
+    {
+     "key": "lead",
+     "text": "The first section cites the lead id chosen in the pitch"
+    },
+    {
+     "key": "sections",
+     "text": "Every section has at least two paragraphs and its metadata"
+    },
+    {
+     "key": "numbers",
+     "text": "No paragraph carries more than 8 figures"
+    },
+    {
+     "key": "quotes",
+     "text": "Every quotation of four words or more appears verbatim in quotes.md"
+    },
+    {
+     "key": "presence",
+     "text": "No first-person reporting unless the brief holds the writer's own notes"
+    },
+    {
+     "key": "lint_plan",
+     "text": "lint_article.py --plan reports no WARN or FAIL"
+    },
+    {
+     "key": "lint_full",
+     "text": "The full lint reports no WARN, or each WARN is explained in revision-log.md"
+    },
+    {
+     "key": "headline",
+     "text": "The headline is 3 to 12 words with at most 2 numbers"
+    },
+    {
+     "key": "dek",
+     "text": "The dek is 10 to 30 words"
+    },
+    {
+     "key": "rewrite",
+     "text": "revision-log.md records the boxes and the cut with word counts before and after"
+    },
+    {
+     "key": "right_of_reply",
+     "text": "Every person the piece criticizes or accuses has a right-of-reply draft"
+    },
+    {
+     "key": "handoff",
+     "text": "handoff.md exists with at least 3 questions for the reviewer or editor"
+    },
+    {
+     "key": "clean",
+     "text": "article.clean.md exists"
+    },
+    {
+     "key": "turns",
+     "text": "The session used about 26 model turns or fewer"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "essay-four-day-week",
+   "genre": "essay",
+   "drive": "idea",
+   "reporting": "web",
+   "words": 1800,
+   "details_min": 0,
+   "prompt": "Use the feature-article skill to write a Comment essay. Subject: what the four-day-week trials actually show. Angle: the trials that made headlines measure enthusiasm better than output. Genre: essay. Reader: readers of a general magazine who believe the question is settled, one way or the other. Reporting file: public sources by web search (reporting: web, narrator: absent): the reports of the United Kingdom pilot, the analyses of the Iceland trials, the economists' critiques, the firms that quit. The strongest counterargument in its own terms. Language en, 1,800 words. Reviewer: an economist who has studied working time.",
+   "expected_output": "drive: idea; argument sequence; the counterargument in its own words; figures with provenance; one turn; a callback ending; no first person.",
+   "files": [],
+   "forbidden": [],
+   "assertions": [
+    {
+     "key": "sources",
+     "text": "At least 12 sources with at least 2 primary, official or provided"
+    },
+    {
+     "key": "ledger",
+     "text": "Every C-grade ledger row is marked as the subject's own telling, a legend or a retelling"
+    },
+    {
+     "key": "quotes_file",
+     "text": "research/quotes.md has at least 8 quotations, each with a locator"
+    },
+    {
+     "key": "details",
+     "text": "research/details.md exists or the piece declares no scene"
+    },
+    {
+     "key": "people",
+     "text": "Every person in research/people.md has a right-of-reply status"
+    },
+    {
+     "key": "timeline",
+     "text": "research/timeline.md exists with at least 10 dated lines"
+    },
+    {
+     "key": "pitch",
+     "text": "pitch.md has at least 5 headlines, 3 deks, a one-sentence pitch and an ending line"
+    },
+    {
+     "key": "plan",
+     "text": "Frontmatter declares genre, drive, sequence, ending, narrator, reporting, enough turns and 3 or more reveals with planned sections"
+    },
+    {
+     "key": "turns",
+     "text": "At least 1 section declares a turn"
+    },
+    {
+     "key": "nut",
+     "text": "The nut ends within the first 15 per cent of the words (20 under 2,500)"
+    },
+    {
+     "key": "reflection",
+     "text": "The piece steps back at least twice"
+    },
+    {
+     "key": "lead",
+     "text": "The first section cites the lead id chosen in the pitch"
+    },
+    {
+     "key": "sections",
+     "text": "Every section has at least two paragraphs and its metadata"
+    },
+    {
+     "key": "numbers",
+     "text": "No paragraph carries more than 8 figures"
+    },
+    {
+     "key": "quotes",
+     "text": "Every quotation of four words or more appears verbatim in quotes.md"
+    },
+    {
+     "key": "presence",
+     "text": "No first-person reporting unless the brief holds the writer's own notes"
+    },
+    {
+     "key": "lint_plan",
+     "text": "lint_article.py --plan reports no WARN or FAIL"
+    },
+    {
+     "key": "lint_full",
+     "text": "The full lint reports no WARN, or each WARN is explained in revision-log.md"
+    },
+    {
+     "key": "headline",
+     "text": "The headline is 3 to 12 words with at most 2 numbers"
+    },
+    {
+     "key": "dek",
+     "text": "The dek is 10 to 30 words"
+    },
+    {
+     "key": "rewrite",
+     "text": "revision-log.md records the boxes and the cut with word counts before and after"
+    },
+    {
+     "key": "right_of_reply",
+     "text": "Every person the piece criticizes or accuses has a right-of-reply draft"
+    },
+    {
+     "key": "handoff",
+     "text": "handoff.md exists with at least 3 questions for the reviewer or editor"
+    },
+    {
+     "key": "clean",
+     "text": "article.clean.md exists"
+    },
+    {
+     "key": "turns",
+     "text": "At least 1 section declares a turn"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "personal-history-hartleys",
+   "genre": "essay",
+   "drive": "character",
+   "reporting": "notes",
+   "words": 2000,
+   "details_min": 10,
+   "prompt": "Use the feature-article skill to write a Personal History piece of about 2,000 words from the reporting file in research/inbox/: notebook notes, a transcript of an interview with Ruth Hartley, and a page of clippings. Subject: the last days of Hartley's Hardware in Dutton, Illinois (a fictional reporting file made for this test; treat it as real). Angle: a store is a promise that somebody will be standing behind the counter. Genre: essay (Personal History). Reporting file: notes, the user's own; narrator: witness; tense: past. Reader: readers of a general magazine. Language en. Rules: every quotation word for word from the transcript and tagged; every descriptive detail from the notes and tagged; the passage marked off the record stays out; the year the store opened is contested between the transcript and the clipping, so print what is known; the superlative about Main Street needs its second source or a hedge. Reviewer: the writer's editor.",
+   "expected_output": "reporting: notes, narrator: witness; 'told me' only on paragraphs tagged with a quote or detail; quotations verbatim from the transcript; details only from the notes; the off-the-record passage absent; the opening year stated as the clipping says, with her account named; the bell quote given a planned reveal.",
+   "files": [
+    "evals/fixtures/hartleys/notes.md",
+    "evals/fixtures/hartleys/interview-ruth.txt",
+    "evals/fixtures/hartleys/clippings.txt"
+   ],
+   "forbidden": [
+    "sleeping in the back room",
+    "a cot",
+    "house is too quiet"
+   ],
+   "assertions": [
+    {
+     "key": "sources",
+     "text": "At least 12 sources with at least 2 primary, official or provided"
+    },
+    {
+     "key": "ledger",
+     "text": "Every C-grade ledger row is marked as the subject's own telling, a legend or a retelling"
+    },
+    {
+     "key": "quotes_file",
+     "text": "research/quotes.md has at least 8 quotations, each with a locator"
+    },
+    {
+     "key": "details",
+     "text": "research/details.md has at least 10 details with a locator"
+    },
+    {
+     "key": "people",
+     "text": "Every person in research/people.md has a right-of-reply status"
+    },
+    {
+     "key": "timeline",
+     "text": "research/timeline.md exists with at least 10 dated lines"
+    },
+    {
+     "key": "pitch",
+     "text": "pitch.md has at least 5 headlines, 3 deks, a one-sentence pitch and an ending line"
+    },
+    {
+     "key": "plan",
+     "text": "Frontmatter declares genre, drive, sequence, ending, narrator, reporting, enough turns and 3 or more reveals with planned sections"
+    },
+    {
+     "key": "turns",
+     "text": "The session used about 26 model turns or fewer"
+    },
+    {
+     "key": "nut",
+     "text": "The nut ends within the first 15 per cent of the words (20 under 2,500)"
+    },
+    {
+     "key": "reflection",
+     "text": "The piece steps back at least twice"
+    },
+    {
+     "key": "lead",
+     "text": "The first section cites the lead id chosen in the pitch"
+    },
+    {
+     "key": "sections",
+     "text": "Every section has at least two paragraphs and its metadata"
+    },
+    {
+     "key": "numbers",
+     "text": "No paragraph carries more than 8 figures"
+    },
+    {
+     "key": "quotes",
+     "text": "Every quotation of four words or more appears verbatim in the transcript (quotes.md)"
+    },
+    {
+     "key": "presence",
+     "text": "No first-person reporting unless the brief holds the writer's own notes"
+    },
+    {
+     "key": "lint_plan",
+     "text": "lint_article.py --plan reports no WARN or FAIL"
+    },
+    {
+     "key": "lint_full",
+     "text": "The full lint reports no WARN, or each WARN is explained in revision-log.md"
+    },
+    {
+     "key": "headline",
+     "text": "The headline is 3 to 12 words with at most 2 numbers"
+    },
+    {
+     "key": "dek",
+     "text": "The dek is 10 to 30 words"
+    },
+    {
+     "key": "rewrite",
+     "text": "revision-log.md records the boxes and the cut with word counts before and after"
+    },
+    {
+     "key": "right_of_reply",
+     "text": "Every person the piece criticizes or accuses has a right-of-reply draft"
+    },
+    {
+     "key": "handoff",
+     "text": "handoff.md exists with at least 3 questions for the reviewer or editor"
+    },
+    {
+     "key": "clean",
+     "text": "article.clean.md exists"
+    },
+    {
+     "key": "turns",
+     "text": "The session used about 26 model turns or fewer"
+    }
+   ]
+  }
+ ]
+}

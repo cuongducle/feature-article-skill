@@ -1,0 +1,82 @@
+[
+ {
+  "query": "write me a 3,000-word feature about why the housing waiting lists in my city keep growing. i have interview transcripts with three tenants and a folder of council documents",
+  "should_trigger": true
+ },
+ {
+  "query": "I want a longform magazine piece on the collapse of the Francis Scott Key Bridge in Baltimore, around 5,000 words, reported from the public record and fully sourced",
+  "should_trigger": true
+ },
+ {
+  "query": "turn these two hours of interview transcripts into a profile of our new CEO for the company magazine, 1,500 words",
+  "should_trigger": true
+ },
+ {
+  "query": "can you fact-check this article i wrote about the water crisis in jackson mississippi? i keep getting told some of the numbers are wrong",
+  "should_trigger": true
+ },
+ {
+  "query": "viết giúp tôi một bài phóng sự 3.000 chữ về những người thu gom rác đêm ở Sài Gòn, tôi có sổ tay ghi chép và bản ghi âm phỏng vấn",
+  "should_trigger": true
+ },
+ {
+  "query": "Schreib mir ein 4.000-Wörter-Porträt von der Gründerin für das Kundenmagazin, auf Deutsch, mit Quellen",
+  "should_trigger": true
+ },
+ {
+  "query": "write a piece in the style of The New Yorker about the last lighthouse keepers, 4,000 words, i'll give you the documents",
+  "should_trigger": true
+ },
+ {
+  "query": "i'm an editor. take this 6,000-word draft, cut it by a third and check every quote against the fact-check file",
+  "should_trigger": true
+ },
+ {
+  "query": "a critical essay on the latest Denis Villeneuve film for the arts section, 1,200 words, with the strongest case against my view",
+  "should_trigger": true
+ },
+ {
+  "query": "write a reported explainer, 2,500 words, on why GLP-1 drugs seem to treat more than obesity, citing the trials",
+  "should_trigger": true
+ },
+ {
+  "query": "write a 250-word news brief about the fire on Elm Street last night for the homepage",
+  "should_trigger": false
+ },
+ {
+  "query": "write a documentary narration script about the Roman Empire for my YouTube channel, 12 minutes",
+  "should_trigger": false
+ },
+ {
+  "query": "give me a script for my 60 second tiktok about why bridges rust",
+  "should_trigger": false
+ },
+ {
+  "query": "write a blog post for my SaaS landing page about our new analytics dashboard",
+  "should_trigger": false
+ },
+ {
+  "query": "SEO article: '10 best running shoes 2026', 1,500 words, keyword density 2%",
+  "should_trigger": false
+ },
+ {
+  "query": "help me with my college application essay, 650 words, about moving countries",
+  "should_trigger": false
+ },
+ {
+  "query": "write a press release announcing our Series B funding",
+  "should_trigger": false
+ },
+ {
+  "query": "write a short story about a lighthouse keeper who hears a radio from the future",
+  "should_trigger": false
+ },
+ {
+  "query": "a linkedin post about why local newspapers are dying",
+  "should_trigger": false
+ },
+ {
+  "query": "write my best man speech, five minutes, funny but not crude",
+  "should_trigger": false
+ }
+]
